@@ -3159,7 +3159,7 @@ if(tw&&st){
   const pick=m=>{if(!wx.ok)return null;const c=isLive&&wx.cur?wx.cur:(wx.hr&&wx.hr[Math.min(23,Math.floor(m/60))]);return c||null};
   const set=(m,s)=>{const c=pick(m);
    if(!c){tw.classList.remove('wx-cl','wx-rn');tw.style.setProperty('--cl',0);target=0;wx.cl=0;wx.rain=0;thunder=false;go();return false}
-   const code=c.code,rainy=code>=51&&code<=99&&code!==71&&code<=99||c.pr>=.1;let r=c.pr;if(rainy&&r<(MINR[code]||.3))r=MINR[code]||.3;if(!rainy)r=0;
+   const pr=Math.max(c.pr||0,(c.rn||0)+(c.sh||0)),wet=pr>=.2,code=wet?(c.code>=51?c.code:(pr<1?61:63)):(c.code>=51&&c.code<=99?(c.cc>=85?3:2):c.code),rainy=wet;let r=wet?pr:0;
    const cl=Math.max(Math.min(1,c.cc/100),rainy?.88:0,code===45||code===48?.7:0);wx.cl=cl;wx.rain=r;
    const day=s.day,cc=mixc([58,68,104],[238,242,250],day),cw=mixc([34,42,68],[96,108,132],day);
    tw.style.setProperty('--cl',cl.toFixed(3));tw.style.setProperty('--cc',cc.join(','));tw.style.setProperty('--cw',cw.join(','));
@@ -3168,10 +3168,10 @@ if(tw&&st){
    api&&api.setWeather&&api.setWeather(cl,rainy?Math.min(1,r/10):0);
    const n=name(code,r)[EN()?1:0];sunT.textContent=`${n} · ${Math.round(c.t)}°C`;
    sunT.parentNode.title=s.el>0?(EN()?`Sun ${Math.round(s.el)}° · ${DIRS_EN[Math.round(s.az/45)%8]}`:`Nắng ${Math.round(s.el)}° · ${DIRS[Math.round(s.az/45)%8]}`):'';return true};
-  const load=()=>{const u='https://api.open-meteo.com/v1/forecast?latitude=10.770949&longitude=106.680572&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m&hourly=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m&timezone=Asia%2FBangkok&forecast_days=1';
+  const load=()=>{const u='https://api.open-meteo.com/v1/forecast?latitude=10.770949&longitude=106.680572&current=temperature_2m,weather_code,cloud_cover,precipitation,rain,showers,wind_speed_10m&hourly=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m&timezone=Asia%2FBangkok&forecast_days=1';
    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
    fetch(u,{signal:ac.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{clearTimeout(to);const h=j.hourly,cu=j.current;if(!h||!cu)return;
-    wx.cur={t:cu.temperature_2m,code:cu.weather_code,cc:cu.cloud_cover,pr:cu.precipitation,wd:cu.wind_speed_10m};
+    wx.cur={t:cu.temperature_2m,code:cu.weather_code,cc:cu.cloud_cover,pr:cu.precipitation,rn:cu.rain,sh:cu.showers,wd:cu.wind_speed_10m};
     wx.hr=h.time.map((_,i)=>({t:h.temperature_2m[i],code:h.weather_code[i],cc:h.cloud_cover[i],pr:h.precipitation[i],wd:h.wind_speed_10m[i]}));wx.ok=true;apply()}).catch(()=>{clearTimeout(to)})};
   load();setInterval(load,600000);
   return{set,go}})();
