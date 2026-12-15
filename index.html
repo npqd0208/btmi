@@ -2431,6 +2431,23 @@ body.nores #vizDeck { display: none !important; }
 .ab-svg .bio text{display:none;font:700 calc(13px * var(--k,1)) "Be Vietnam Pro",sans-serif;fill:#fff;stroke:#0a2a5a;stroke-width:calc(4px * var(--k,1));paint-order:stroke;text-anchor:middle;pointer-events:none}
 .ab-svg .bio.sel text{display:block}
 @media(prefers-reduced-motion:reduce){.ab-bio li.sel:before,.ab-bio li.sel i:after,.ab-svg .bio.sel .pg,.ab-svg .bio.sel path{animation:none}.ab-svg .bio.sel .pg{opacity:.8}}
+
+.ab-bio>header{cursor:pointer;border-radius:16px;margin:-6px;padding:6px}
+.ab-bio>header:focus-visible{outline:2px solid #d9731a;outline-offset:2px}
+.ab-bio>header:hover .cv{background:#fff1de}
+.ab-bio .cv{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #f2c488;color:#b85a0a;background:#fff8ee;flex:none;transition:transform .35s,background .2s}
+.ab-bio .cv svg{width:18px;height:18px}
+.ab-bio.open .cv{transform:rotate(180deg)}
+.ab-bio:not(.open)>header .cv{animation:bioNudge 2.2s ease-in-out infinite}
+@keyframes bioNudge{50%{transform:translateY(3px)}}
+.ab-bx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.ab-bx>div{overflow:hidden;min-height:0}
+.ab-bio.open .ab-bx{grid-template-rows:1fr}
+.ab-bio:not(.open) .ab-bx{visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.ab-bio.open li i:after{width:var(--w)}
+.ab-svg .bio.all .pg{animation:bioPing 1.5s ease-out 2}
+.ab-svg .bio.all .pg.p2{animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){.ab-bx,.ab-bio .cv{transition:none;animation:none!important}}
 </style></head>
 <body>
 <script>(function(h,q){var sol=h==="#giai-phap"||/^#s\d/.test(h)||/[?&](b|r|m|k)=/.test(q);if(!sol)document.body.classList.add("v-about")})(location.hash,location.search)</script>
@@ -2655,10 +2672,10 @@ body.nores #vizDeck { display: none !important; }
 </div>
 
 <section class="ab-bio rv" id="ab-bio" aria-labelledby="abBioT">
- <header><i><svg><use href="#i-leaf"/></svg></i><div><h3 id="abBioT">Điện sinh khối</h3><p>Nguồn điện từ phụ phẩm mía đường của hệ sinh thái AgriS</p></div><div class="ab-bt"><b>173</b><span>MW · 7 dự án</span></div></header>
- <ul><li data-b="ttcs" tabindex="0" role="button" aria-expanded="false"><span>Nhà máy đường TTCS <small>Tây Ninh</small></span><i style="--w:100.0%"></i><b>37 MW</b><p class="d"><span><u>Công suất</u><b>37 MW</b></span><span><u>Vị trí</u><b>Tây Ninh</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="nh" tabindex="0" role="button" aria-expanded="false"><span>AgriS Ninh Hòa <small>Khánh Hòa</small></span><i style="--w:97.3%"></i><b>36 MW</b><p class="d"><span><u>Công suất</u><b>36 MW</b></span><span><u>Vị trí</u><b>Khánh Hòa</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="ttca" tabindex="0" role="button" aria-expanded="false"><span>TTCA</span><i style="--w:81.1%"></i><b>30 MW</b><p class="d"><span><u>Công suất</u><b>30 MW</b></span><span><u>Vị trí</u><b>chưa xác định</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="gl" tabindex="0" role="button" aria-expanded="false"><span>AgriS Gia Lai <small>Gia Lai</small></span><i style="--w:94.6%"></i><b>35 MW</b><p class="d"><span><u>Công suất</u><b>35 MW</b></span><span><u>Vị trí</u><b>Gia Lai</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="ks" tabindex="0" role="button" aria-expanded="false"><span>Kasekam <small>Campuchia</small></span><i style="--w:70.3%"></i><b>26 MW</b><p class="d"><span><u>Công suất</u><b>26 MW</b></span><span><u>Vị trí</u><b>Campuchia</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="tn" tabindex="0" role="button" aria-expanded="false"><span>AgriS Tây Ninh <small>Tây Ninh</small></span><i style="--w:16.2%"></i><b>6 MW</b><p class="d"><span><u>Công suất</u><b>6 MW</b></span><span><u>Vị trí</u><b>Tây Ninh</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="pr" tabindex="0" role="button" aria-expanded="false"><span>AgriS Phan Rang <small>Khánh Hòa</small></span><i style="--w:8.1%"></i><b>3 MW</b><p class="d"><span><u>Công suất</u><b>3 MW</b></span><span><u>Vị trí</u><b>Khánh Hòa</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li></ul>
- <small>Chạm vào từng dòng để bản đồ nhấp nháy đúng vị trí nhà máy. Các điểm hình thoi là nhà máy đã xác định được vị trí. Số liệu theo thông tin do BTMI cung cấp.</small>
-</section>
+ <header role="button" tabindex="0" aria-expanded="false" aria-controls="abBioBody"><i><svg><use href="#i-leaf"/></svg></i><div><h3 id="abBioT">Điện sinh khối</h3><p>Nguồn điện từ phụ phẩm mía đường của hệ sinh thái AgriS</p></div><div class="ab-bt"><b>173</b><span>MW · 7 dự án</span></div><u class="cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></u></header>
+ <div class="ab-bx" id="abBioBody"><div><ul><li data-b="ttcs" tabindex="0" role="button" aria-expanded="false"><span>Nhà máy đường TTCS <small>Tây Ninh</small></span><i style="--w:100.0%"></i><b>37 MW</b><p class="d"><span><u>Công suất</u><b>37 MW</b></span><span><u>Vị trí</u><b>Tây Ninh</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="nh" tabindex="0" role="button" aria-expanded="false"><span>AgriS Ninh Hòa <small>Khánh Hòa</small></span><i style="--w:97.3%"></i><b>36 MW</b><p class="d"><span><u>Công suất</u><b>36 MW</b></span><span><u>Vị trí</u><b>Khánh Hòa</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="gl" tabindex="0" role="button" aria-expanded="false"><span>AgriS Gia Lai <small>Gia Lai</small></span><i style="--w:94.6%"></i><b>35 MW</b><p class="d"><span><u>Công suất</u><b>35 MW</b></span><span><u>Vị trí</u><b>Gia Lai</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="ttca" tabindex="0" role="button" aria-expanded="false"><span>TTCA</span><i style="--w:81.1%"></i><b>30 MW</b><p class="d"><span><u>Công suất</u><b>30 MW</b></span><span><u>Vị trí</u><b>chưa xác định</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="ks" tabindex="0" role="button" aria-expanded="false"><span>Kasekam <small>Campuchia</small></span><i style="--w:70.3%"></i><b>26 MW</b><p class="d"><span><u>Công suất</u><b>26 MW</b></span><span><u>Vị trí</u><b>Campuchia</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="tn" tabindex="0" role="button" aria-expanded="false"><span>AgriS Tây Ninh <small>Tây Ninh</small></span><i style="--w:16.2%"></i><b>6 MW</b><p class="d"><span><u>Công suất</u><b>6 MW</b></span><span><u>Vị trí</u><b>Tây Ninh</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li><li data-b="pr" tabindex="0" role="button" aria-expanded="false"><span>AgriS Phan Rang <small>Khánh Hòa</small></span><i style="--w:8.1%"></i><b>3 MW</b><p class="d"><span><u>Công suất</u><b>3 MW</b></span><span><u>Vị trí</u><b>Khánh Hòa</b></span><span><u>Loại hình</u><b>Điện sinh khối</b></span></p></li></ul><small>Chạm vào từng dòng để bản đồ nhấp nháy đúng vị trí nhà máy. Các điểm hình thoi là nhà máy đã xác định được vị trí. Số liệu theo thông tin do BTMI cung cấp.</small>
+</div></div>
+ </section>
 
 <section class="ab-next rv">
  <div><h3>Tính thử phương án cho nhà máy của bạn</h3><p>Nhập hóa đơn điện, thời gian hoạt động và diện tích mái để xem công suất đề xuất, vốn đầu tư và tiền điện tiết kiệm theo biểu giá điện mới.</p></div>
@@ -4267,4 +4284,11 @@ if(!fromMap){var r=mc.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)m
 sec.addEventListener('click',function(e){var li=e.target.closest('li[data-b]');if(li)pick(li)});
 sec.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var li=e.target.closest('li[data-b]');if(li){e.preventDefault();pick(li)}});
 var sv=document.querySelector('.ab-svg');sv&&sv.addEventListener('click',function(e){var g=e.target.closest('.bio');if(!g)return;var k=g.dataset.b,li=sec.querySelector('li[data-b="'+(k==='tn'?'ttcs':k)+'"]');if(li&&!li.classList.contains('sel'))pick(li,true)});})();</script>
+<script>(function(){var sec=document.getElementById('ab-bio');if(!sec)return;var h=sec.querySelector('header'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setOpen(o){sec.classList.toggle('open',o);h.setAttribute('aria-expanded',o?'true':'false');
+if(o){if(!sec.classList.contains('in'))sec.classList.add('in');if(!rm){var g=document.querySelectorAll('.ab-svg .bio');g.forEach(function(x){x.classList.remove('all');void x.getBoundingClientRect();x.classList.add('all')});setTimeout(function(){g.forEach(function(x){x.classList.remove('all')})},3400)}}
+else{var sl=sec.querySelector('li.sel');sl&&sl.click()}}
+h.addEventListener('click',function(){setOpen(!sec.classList.contains('open'))});
+h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!sec.classList.contains('open'))}});
+var sv=document.querySelector('.ab-svg');sv&&sv.addEventListener('click',function(e){if(e.target.closest('.bio')&&!sec.classList.contains('open'))setOpen(true)},true);})();</script>
 </body></html>
